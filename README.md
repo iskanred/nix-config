@@ -12,7 +12,7 @@ The Home Manager modules select platform-specific packages and settings from
 
 ## Local configuration
 
-Create the private machine configuration:
+Create the local machine configuration:
 
 ```bash
 cp local.nix.example local.nix
@@ -64,12 +64,8 @@ explicit update workflow when desired:
 dr update
 ```
 
-This updates the flake inputs, runs any custom `nixConfig.update.steps`, builds
-the dedicated update configuration, and switches to it with Homebrew metadata
-refresh and package upgrades enabled. No custom steps run by default.
-Private modules can use these steps to refresh committed configuration snapshots;
-see [custom update steps](docs/private-work-config.md#custom-update-steps).
-`dr build` and `dr switch` never run these generators.
+This updates the flake inputs, builds the dedicated update configuration, and
+switches to it with Homebrew metadata refresh and package upgrades enabled.
 
 On non-NixOS Linux, apply the standalone Home Manager configuration:
 
@@ -86,7 +82,6 @@ into its system configuration.
 - `homeModules.default` — reusable cross-platform Home Manager module
 - `lib.mkHome` / `lib.mkDarwin` — builders that extend the baseline with supplied
   machine identity, additional modules and permitted unfree package names
-- `templates.work` — starter for a separate private work repository
 - `homeConfigurations.<username>` — standalone Home Manager configuration
 - `darwinConfigurations.current` — macOS system plus integrated Home Manager
   configuration; exported only when `local.system` ends in `-darwin`
@@ -101,9 +96,20 @@ into its system configuration.
 
 ## Documentation
 
-- [Private work configuration](docs/private-work-config.md)
 - [Program migration playbook](docs/programs-migration.md)
 - [Neovim configuration](docs/neovim.md)
+
+## Validation
+
+Evaluate the builder fixtures without activating them:
+
+```sh
+nix eval --impure --json --expr \
+  'import ./tests/builders.nix { baseline = builtins.getFlake ("path:" + toString ./.); }'
+```
+
+These check Darwin and Linux module composition, package inheritance, unfree
+permissions, scalar overrides, Homebrew update flags, and rebuild targets.
 
 ## Storage cleanup
 

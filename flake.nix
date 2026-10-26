@@ -107,11 +107,6 @@
       lib = {
         inherit mkHome mkDarwin;
       };
-
-      templates.work = {
-        path = ./templates/work;
-        description = "Private work configuration extending the public baseline";
-      };
     }
     // nixpkgs.lib.optionalAttrs hasLocal {
       # Keep a standalone output available on both macOS and Linux.

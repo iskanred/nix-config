@@ -64,8 +64,9 @@ explicit update workflow when desired:
 dr update
 ```
 
-This updates the flake inputs, builds the dedicated update configuration, and
-switches to it with Homebrew metadata refresh and package upgrades enabled.
+This updates the flake inputs and runs a single `darwin-rebuild switch` that
+builds and activates the update configuration with Homebrew metadata refresh
+and package upgrades enabled.
 
 On non-NixOS Linux, apply the standalone Home Manager configuration:
 

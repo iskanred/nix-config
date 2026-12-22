@@ -37,7 +37,6 @@ eza -> programs.eza (replaced)
 direnv -> programs.direnv (replaced)
 kitty -> programs.kitty (replaced)
 git -> programs.git
-tmux -> programs.tmux
 bat -> programs.bat
 fd -> programs.fd
 yazi -> programs.yazi

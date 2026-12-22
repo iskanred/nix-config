@@ -12,7 +12,6 @@ function dr() {
     fi
 
     nix flake update --flake "$_DR_FLAKE_REF" || return
-    sudo darwin-rebuild build --flake "$_DR_FLAKE_REF#update" || return
     sudo darwin-rebuild switch --flake "$_DR_FLAKE_REF#update"
     return
   fi

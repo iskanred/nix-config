@@ -166,8 +166,7 @@ in
     viAlias = true;
     defaultEditor = true;
 
-    # Preserve the pre-26.05 defaults across Home Manager upgrades.
-    withRuby = true;
+    withRuby = false;
     withPython3 = true;
 
     plugins = with pkgs.vimPlugins; [

@@ -28,7 +28,6 @@ let
   commonPackages = with pkgs; [
     # GNU userland (Linux-like)
     coreutils
-    findutils
     gnused
     gnugrep
     gawk
@@ -40,8 +39,6 @@ let
     tldr
     # Daily CLI
     git
-    tmux
-    ncdu
     bat
     fd
     yazi
@@ -56,10 +53,8 @@ let
     docker
     qemu
     vpcs
-    virt-viewer
 
     # Binary manipulations
-    binwalk
     hyx
 
     # Processes
@@ -67,13 +62,6 @@ let
     btop
     ripgrep
     pstree
-
-    # JS
-    nodejs_22
-
-    # Java
-    jdk21
-    jdt-language-server
 
     # Docs
     pandoc

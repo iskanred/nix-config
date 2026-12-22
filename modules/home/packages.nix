@@ -5,8 +5,11 @@ let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
 
-  ubridgeDarwin = pkgs.ubridge.overrideAttrs (_old: rec {
+  # Later uBridge releases are Linux-only. 1.1.1 has no make test target.
+  ubridgeDarwin = pkgs.ubridge.overrideAttrs (old: rec {
     version = "1.1.1";
+    meta = old.meta // { platforms = lib.platforms.darwin; };
+    doCheck = false;
 
     src = pkgs.fetchFromGitHub {
       owner = "GNS3";

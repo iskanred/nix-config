@@ -24,6 +24,14 @@ in
         "fzf"
         "vi-mode"
       ];
+      extraConfig = ''
+        # Match Kitty's blinking block (1) and bar (5) across SSH sessions.
+        VI_MODE_SET_CURSOR=true
+        VI_MODE_CURSOR_NORMAL=1
+        VI_MODE_CURSOR_VISUAL=1
+        VI_MODE_CURSOR_INSERT=5
+        VI_MODE_CURSOR_OPPEND=5
+      '';
     };
 
     plugins = [
@@ -98,6 +106,7 @@ in
 
   programs.kitty = {
     enable = true;
+    shellIntegration.mode = "no-cursor";
     # Use a built-in kitty-themes entry so theme is reproducible across systems.
     themeFile = "OneDark";
     # Configure Git difftool to use `kitten diff` for side-by-side terminal diffs.

@@ -13,6 +13,8 @@
     '';
   };
 
+  xdg.configFile."kitty/ssh.conf".source = ../../files/kitty/ssh.conf;
+
   xdg.configFile."zsh/init.zsh".source = ../../files/zsh/init.zsh;
   xdg.configFile."zsh/environment.zsh".source = ../../files/zsh/environment.zsh;
   xdg.configFile."zsh/functions.zsh".source = ../../files/zsh/functions.zsh;
